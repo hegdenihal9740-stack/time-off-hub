@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the leave workspace context and shared interface in `src/components/leave-workspace.tsx` so all leave pages share one demo state and role selector.
+- Keep browser persistence and leave rules in `src/lib/leave-store.ts`; call storage only after hydration or in events so the frontend demo remains SSR-safe and replaceable with shared storage later.
+- Demo role selection is not authentication or authorization; label all locally saved workflow changes as a demo until real access controls are connected.
+- Use semantic Leaveflow color and layout tokens in `src/styles.css` for a consistent sage-and-tangerine workspace.
+- Keep request filters and calendar month in validated URL search parameters so page state is shareable.
